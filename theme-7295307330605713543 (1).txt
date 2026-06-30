@@ -1,0 +1,3414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>WOST Auto | ورشة إصلاح السيارات المتخصصة في ايت ملول اكادير</title>
+    <meta name="description" content="ورشة WOST Auto المتخصصة في إصلاح وصيانة جميع أنواع السيارات في ايت ملول اكادير. فنيون معتمدون، قطع غيار أصلية، خدمة 24/7.">
+    <meta name="keywords" content="إصلاح سيارات اكادير, صيانة سيارات ايت ملول, ورشة سيارات المغرب, فحص سيارات, تغيير زيت">
+    <meta name="author" content="WOST Auto">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="MA-AGD">
+    <meta name="geo.placename" content="Ait Melloul, Agadir">
+    <meta name="geo.position" content="30.334428;-9.498195">
+    <meta property="og:title" content="WOST Auto | ورشة إصلاح السيارات المتخصصة">
+    <meta property="og:description" content="ورشة متخصصة في إصلاح وصيانة السيارات - قطع غيار أصلية - فنيون معتمدون">
+    <meta property="og:image" content="https://i.ibb.co/NddTxrDB/600-200.png">
+    <meta property="og:url" content="https://wostauto.com">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_MA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WOST Auto - ورشة إصلاح السيارات">
+    <meta name="twitter:description" content="ورشة متخصصة في إصلاح وصيانة السيارات في ايت ملول اكادير">
+    <meta name="twitter:image" content="https://i.ibb.co/NddTxrDB/600-200.png">
+    <link rel="canonical" href="https://wostauto.com">
+    <link rel="icon" type="image/x-icon" href="https://i.ibb.co/kVVDtz7D/300-100.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap">
+    <link rel="sitemap" type="application/xml" title="خريطة الموقع" href="/sitemap.xml">
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary: #d32f2f;
+            --primary-dark: #b71c1c;
+            --primary-light: #ff6659;
+            --secondary: #2c3e50;
+            --secondary-light: #34495e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --success: #28a745;
+            --success-light: #d4edda;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --radius: 12px;
+        }
+        
+        /* ===== Reset & Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 100px 0;
+        }
+        
+        /* ===== Progress Bar ===== */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark), var(--primary-light));
+            z-index: 1003;
+            transition: width 0.25s ease;
+            box-shadow: 0 2px 10px rgba(211, 47, 47, 0.3);
+        }
+        
+        /* ===== Back to Top ===== */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1002;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        #backToTop:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* ===== Header Styles ===== */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            background-image: linear-gradient(white, white), 
+                              linear-gradient(90deg, var(--primary), var(--primary-dark));
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+        }
+        header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            transition: padding 0.3s ease;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        .logo {
+            height: 65px;
+            transition: height 0.3s ease;
+        }
+        .logo img {
+            height: 100%;
+            width: auto;
+            display: block;
+        }
+        .logo-text {
+            display: none;
+            flex-direction: column;
+        }
+        .logo-main {
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo-tagline {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-top: 3px;
+        }
+        .desktop-nav {
+            display: flex;
+            gap: 5px;
+        }
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px 22px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 22px;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transition: width 0.3s ease;
+            border-radius: 3px 3px 0 0;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(211, 47, 47, 0.05);
+        }
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 50%;
+        }
+        .mobile-menu-btn {
+            display: none;
+            width: 50px;
+            height: 50px;
+            background: rgba(211, 47, 47, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            align-items: center;
+            justify-content: center;
+        }
+        .mobile-menu-btn:hover {
+            background: rgba(211, 47, 47, 0.2);
+            transform: rotate(90deg);
+        }
+        .mobile-nav {
+            position: fixed;
+            top: 90px;
+            right: -100%;
+            width: 85%;
+            height: calc(100vh - 90px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+            border-radius: 20px 0 0 20px;
+            padding: 40px 0;
+        }
+        .mobile-nav.active {
+            right: 0;
+        }
+        .mobile-nav-list {
+            list-style: none;
+            padding: 0 30px;
+        }
+        .mobile-nav-item {
+            margin-bottom: 10px;
+        }
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 25px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 18px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border-right: 5px solid transparent;
+        }
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            background: rgba(211, 47, 47, 0.08);
+            color: var(--primary);
+            border-right-color: var(--primary);
+            padding-right: 30px;
+        }
+        
+        /* ===== Hero Section ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)),
+                        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(211, 47, 47, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.5);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 850px;
+            margin: 0 auto 45px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 17px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 25px rgba(211, 47, 47, 0.3);
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(211, 47, 47, 0.4);
+        }
+        .btn:hover::before {
+            width: 100%;
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            box-shadow: 0 10px 25px rgba(44, 62, 80, 0.2);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 15px 35px rgba(44, 62, 80, 0.3);
+        }
+        .btn-secondary::before {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        .btn-outline::before {
+            background: var(--primary);
+        }
+        .btn-outline:hover {
+            color: white;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #218838);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+        }
+        .btn-success::before {
+            background: linear-gradient(135deg, #218838, var(--success));
+        }
+        
+        /* ===== Section Title ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 30px auto 0;
+            line-height: 1.8;
+        }
+        
+        /* ===== Services Section ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.1), rgba(183, 28, 28, 0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 42px;
+            color: var(--primary);
+        }
+        .service-card h3 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .service-features {
+            list-style: none;
+            text-align: right;
+            margin-top: 20px;
+        }
+        .service-features li {
+            margin-bottom: 10px;
+            color: var(--secondary-light);
+            font-weight: 500;
+        }
+        .service-features li i {
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        /* ===== Booking System ===== */
+        .booking-system {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 80px 0;
+        }
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        @media (max-width: 992px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .booking-left {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-hover);
+        }
+        .booking-right {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-hover);
+        }
+        .booking-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .booking-step.active {
+            display: block;
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gray-light);
+            z-index: 1;
+        }
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--gray);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+        .step.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+        .step.completed {
+            border-color: var(--success);
+            background: var(--success);
+            color: white;
+        }
+        .step-label {
+            position: absolute;
+            top: 50px;
+            right: 50%;
+            transform: translateX(50%);
+            white-space: nowrap;
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 800;
+        }
+        .calendar-wrapper {
+            margin-bottom: 30px;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            border-radius: var(--radius);
+        }
+        .calendar-header button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .calendar-header button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        .calendar-day-header {
+            text-align: center;
+            padding: 15px 5px;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 14px;
+            background: var(--gray-light);
+            border-radius: 5px;
+        }
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+        }
+        .calendar-day:hover {
+            background: var(--gray-light);
+        }
+        .calendar-day.available {
+            background: white;
+            border-color: var(--success);
+            color: var(--secondary);
+        }
+        .calendar-day.available:hover {
+            background: var(--success-light);
+            transform: scale(1.1);
+        }
+        .calendar-day.selected {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+        .calendar-day.disabled {
+            color: var(--gray);
+            cursor: not-allowed;
+            background: #f8f9fa;
+        }
+        .calendar-day.disabled:hover {
+            background: #f8f9fa;
+            transform: none;
+        }
+        .calendar-day.today {
+            border-color: var(--warning);
+        }
+        .day-badge {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+        .day-badge.busy {
+            background: var(--primary);
+        }
+        .time-slots-container {
+            margin-top: 30px;
+        }
+        .time-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .time-slot {
+            padding: 12px;
+            text-align: center;
+            background: white;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        .time-slot:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.2);
+        }
+        .time-slot.disabled {
+            background: #f8f9fa;
+            color: var(--gray);
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        .time-slot.disabled:hover {
+            border-color: var(--gray-light);
+            transform: none;
+        }
+        .service-category {
+            margin-bottom: 30px;
+        }
+        .service-category h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .service-item:hover {
+            border-color: var(--primary-light);
+            transform: translateX(-5px);
+        }
+        .service-item.selected {
+            border-color: var(--primary);
+            background: rgba(211, 47, 47, 0.05);
+            transform: translateX(-5px);
+        }
+        .service-info h5 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        .service-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        .service-price {
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .service-duration {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        .vehicle-form {
+            display: grid;
+            gap: 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 800;
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
+            background: white;
+            color: var(--secondary);
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.15);
+        }
+        .form-control.error {
+            border-color: #dc3545;
+            background-color: #fff5f5;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+        .confirmation-details {
+            background: rgba(211, 47, 47, 0.05);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .detail-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .booking-summary {
+            position: sticky;
+            top: 100px;
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            height: fit-content;
+        }
+        .summary-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        .summary-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .booking-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        .loading-spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--gray-light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s forwards;
+            backdrop-filter: blur(10px);
+        }
+        .success-modal.active {
+            display: flex;
+        }
+        .success-modal .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.5s 0.2s forwards;
+            transform: translateY(30px);
+            opacity: 0;
+            position: relative;
+        }
+        .modal-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 25px;
+            animation: bounce 1s 0.5s;
+        }
+        @keyframes bounce {
+            0%,20%,50%,80%,100% {transform: translateY(0);}
+            40% {transform: translateY(-30px);}
+            60% {transform: translateY(-15px);}
+        }
+        .success-modal .modal-content h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        .success-modal .modal-content p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .booking-id {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 900;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin: 15px 0;
+        }
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+        .download-btn:hover {
+            background: var(--secondary-light);
+            transform: translateY(-3px);
+        }
+        
+        /* ===== Gallery Section ===== */
+        .gallery-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        .gallery-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .gallery-slider {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            height: 500px;
+        }
+        .gallery-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            right: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .gallery-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .gallery-prev, .gallery-next {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+        .gallery-prev:hover, .gallery-next:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        .gallery-counter {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            background: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .gallery-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        .thumbnail {
+            width: 100px;
+            height: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            flex-shrink: 0;
+        }
+        .thumbnail:hover, .thumbnail.active {
+            opacity: 1;
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-grid-view {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .gallery-grid-view.active {
+            display: grid;
+        }
+        .gallery-grid-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 200px;
+            position: relative;
+        }
+        .gallery-grid-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .gallery-grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .gallery-view-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .gallery-view-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .gallery-view-btn:hover:not(.active) {
+            border-color: var(--primary-light);
+        }
+        
+        /* ===== Video Gallery ===== */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .video-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .video-card-content {
+            padding: 20px;
+        }
+        .video-card-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .video-card-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* ===== Pricing Section ===== */
+        .pricing-table-container {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            overflow-x: auto;
+        }
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        .pricing-table thead {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+        .pricing-table th {
+            padding: 25px;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-align: right;
+        }
+        .pricing-table tbody tr {
+            border-bottom: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+        .pricing-table tbody tr:hover {
+            background: rgba(211, 47, 47, 0.03);
+            transform: translateX(-10px);
+        }
+        .pricing-table td {
+            padding: 25px;
+            text-align: right;
+            font-size: 1.1rem;
+        }
+        .discount-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.25);
+        }
+        .price-old {
+            text-decoration: line-through;
+            color: var(--gray);
+            margin-left: 10px;
+        }
+        .price-new {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        .special-offers {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            padding: 40px;
+            border-radius: var(--radius);
+            margin-top: 60px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .special-offers h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* ===== Blog Section ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .blog-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+        .blog-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+        .blog-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .blog-card:hover .blog-image {
+            transform: scale(1.08);
+        }
+        .blog-content {
+            padding: 35px;
+        }
+        .blog-meta {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .blog-content h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+        .blog-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        .blog-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        .page-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            color: var(--secondary);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .page-link:hover:not(.disabled) {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+        .page-link.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--gray-light);
+        }
+        .page-link i {
+            font-size: 1.2rem;
+        }
+        .page-numbers {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .page-info {
+            color: var(--gray);
+            font-weight: 600;
+            margin: 0 15px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* ===== Blog Modal ===== */
+        .blog-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            overflow-y: auto;
+            padding: 20px;
+            animation: fadeIn 0.3s forwards;
+        }
+        .blog-modal.active {
+            display: block;
+        }
+        .blog-modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 50px;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            animation: slideUp 0.5s 0.2s forwards;
+            transform: translateY(30px);
+            opacity: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .blog-modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+        .blog-modal-close:hover {
+            background: var(--primary-dark);
+            transform: rotate(90deg);
+        }
+        .blog-modal-header {
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+        .blog-modal-header h3 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .blog-modal-meta {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .blog-modal-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .blog-modal-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+        .blog-modal-body {
+            color: var(--secondary);
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+        .blog-modal-body h4 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 30px 0 20px;
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+        .blog-modal-body p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        .blog-modal-body ul, .blog-modal-body ol {
+            margin: 20px 0 20px 30px;
+            padding-right: 20px;
+        }
+        .blog-modal-body li {
+            margin-bottom: 10px;
+        }
+        .blog-modal-footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--gray-light);
+            text-align: center;
+        }
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .share-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .share-btn.facebook {
+            background: #3b5998;
+        }
+        .share-btn.twitter {
+            background: #1da1f2;
+        }
+        .share-btn.whatsapp {
+            background: #25D366;
+        }
+        .share-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* ===== Contact Section ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .contact-info {
+            background: white;
+            border-radius: var(--radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 35px;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            bottom: 0;
+            right: 0;
+            border-radius: 2px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 35px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.1), rgba(183, 28, 28, 0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .contact-details h4 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+        .contact-details p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        .working-hours {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.05), rgba(52, 73, 94, 0.02));
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-top: 10px;
+        }
+        
+        /* ===== Footer ===== */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), #1a252f);
+            color: white;
+            padding: 100px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-about .footer-logo {
+            height: 65px;
+            margin-bottom: 25px;
+        }
+        .footer-about p {
+            color: #bdc3c7;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .footer-links h4,
+        .footer-contact h4 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .footer-links h4::after,
+        .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            right: 0;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-right: 10px;
+        }
+        .footer-links a i {
+            font-size: 12px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .footer-links a:hover i {
+            opacity: 1;
+        }
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            color: #bdc3c7;
+        }
+        .footer-contact i {
+            color: var(--primary);
+            margin-top: 5px;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #95a5a6;
+            font-size: 0.95rem;
+        }
+        
+        /* ===== WhatsApp Float Button ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover {
+            background: #128C7E;
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* ===== Dashboard ===== */
+        .dashboard-toggle {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            z-index: 999;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-weight: 700;
+            box-shadow: var(--shadow-hover);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .dashboard-toggle:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+        .dashboard-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .dashboard-modal.active {
+            display: block;
+        }
+        .dashboard-content {
+            background: white;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 40px;
+            border-radius: var(--radius);
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s forwards;
+        }
+        .dashboard-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .dashboard-close:hover {
+            transform: rotate(90deg);
+        }
+        .dashboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--gray-light);
+            padding-bottom: 20px;
+        }
+        .dashboard-tab {
+            padding: 12px 25px;
+            background: var(--gray-light);
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--secondary);
+        }
+        .dashboard-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        .dashboard-tab:hover:not(.active) {
+            background: #d4d4d4;
+        }
+        .dashboard-panel {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .dashboard-panel.active {
+            display: block;
+        }
+        .dashboard-panel h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        .dashboard-form {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: var(--radius);
+        }
+        .dashboard-form .form-group {
+            margin-bottom: 0;
+        }
+        .dashboard-form .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        .dashboard-form .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(211,47,47,0.15);
+        }
+        .dashboard-form .btn {
+            width: fit-content;
+            padding: 14px 35px;
+        }
+        .dashboard-items {
+            display: grid;
+            gap: 15px;
+        }
+        .dashboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-light);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .dashboard-item:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .dashboard-item-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+        .dashboard-item-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .dashboard-item-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .dashboard-item-actions button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+        }
+        .dashboard-item-actions button:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        
+        /* ===== Animations ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* ===== Responsive ===== */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 3.2rem; }
+            .section-title h2 { font-size: 2.7rem; }
+        }
+        @media (max-width: 992px) {
+            .hero { padding: 150px 0 100px; }
+            .hero h1 { font-size: 2.8rem; }
+            section { padding: 80px 0; }
+            .gallery-slider { height: 400px; }
+            .contact-container { grid-template-columns: 1fr; gap: 50px; }
+            .booking-container { grid-template-columns: 1fr; }
+            .blog-modal-content { padding: 35px; }
+            .blog-modal-image { height: 300px; }
+            .gallery-grid-view { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+            .blog-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: flex; }
+            .desktop-nav { display: none; }
+            .logo-text { display: none; }
+            .logo { height: 55px; }
+            .hero { padding: 130px 0 80px; background-attachment: scroll; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero p { font-size: 1.1rem; padding: 0 10px; }
+            .section-title h2 { font-size: 2.3rem; }
+            .gallery-slider { height: 300px; }
+            .gallery-prev, .gallery-next { width: 50px; height: 50px; font-size: 20px; }
+            .thumbnail { width: 80px; height: 56px; }
+            .slide-caption { font-size: 1rem; padding: 15px; }
+            .booking-left, .booking-right { padding: 25px; }
+            .calendar-grid { gap: 3px; }
+            .calendar-day { font-size: 14px; }
+            .time-slots-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+            .booking-buttons { flex-direction: column; }
+            .services-grid, .blog-grid { grid-template-columns: 1fr; gap: 30px; }
+            .service-card, .contact-info, .blog-card { padding: 35px 25px; }
+            .footer-container { grid-template-columns: 1fr; gap: 50px; }
+            #backToTop { bottom: 20px; left: 20px; width: 45px; height: 45px; font-size: 18px; }
+            .whatsapp-float { bottom: 20px; left: 20px; width: 50px; height: 50px; font-size: 24px; }
+            .blog-modal-content { padding: 25px; width: 95%; }
+            .blog-modal-header h3 { font-size: 1.8rem; }
+            .blog-modal-image { height: 250px; }
+            .blog-modal-meta { flex-direction: column; align-items: center; gap: 10px; }
+            .gallery-toggle { flex-direction: column; align-items: center; }
+            .gallery-grid-view { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+            .page-link { width: 40px; height: 40px; font-size: 1rem; }
+            .page-info { font-size: 0.9rem; padding: 8px 15px; margin: 0 10px; }
+            .dashboard-content { padding: 20px; }
+            .dashboard-tabs { gap: 5px; }
+            .dashboard-tab { padding: 10px 15px; font-size: 14px; }
+            .video-grid { grid-template-columns: 1fr; }
+            .dashboard-toggle { bottom: 80px; left: 20px; padding: 10px 18px; font-size: 14px; }
+        }
+        @media (max-width: 576px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title h2 { font-size: 2rem; }
+            .btn { padding: 14px 30px; font-size: 16px; }
+            .container { width: 95%; padding: 0 15px; }
+            .gallery-slider { height: 250px; }
+            .pricing-table th, .pricing-table td { padding: 15px; font-size: 1rem; }
+            .special-offers { padding: 30px 20px; }
+            .blog-modal-header h3 { font-size: 1.5rem; }
+            .blog-modal-image { height: 200px; }
+            .blog-modal-close { top: 10px; left: 10px; width: 40px; height: 40px; font-size: 20px; }
+            .gallery-grid-view { grid-template-columns: 1fr; }
+            .thumbnail { width: 70px; height: 50px; }
+            .page-link { width: 35px; height: 35px; font-size: 0.9rem; }
+            .page-numbers { gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" aria-label="العودة إلى أعلى الصفحة">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- Header -->
+    <header id="mainHeader" role="banner">
+        <div class="container header-container">
+            <a href="#home" class="logo-container" aria-label="WOST Auto - العودة إلى الصفحة الرئيسية">
+                <div class="logo">
+                    <img src="https://i.ibb.co/NddTxrDB/600-200.png" alt="شعار WOST Auto - ورشة إصلاح السيارات المتخصصة">
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">WOST Auto</div>
+                    <div class="logo-tagline">ورشة إصلاح السيارات المتخصصة</div>
+                </div>
+            </a>
+            
+            <nav class="desktop-nav" aria-label="القائمة الرئيسية">
+                <ul class="nav-list" role="menubar">
+                    <li role="none"><a href="#home" class="nav-link active" role="menuitem"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li role="none"><a href="#services" class="nav-link" role="menuitem"><i class="fas fa-tools"></i> خدماتنا</a></li>
+                    <li role="none"><a href="#gallery" class="nav-link" role="menuitem"><i class="fas fa-images"></i> معرض الصور</a></li>
+                    <li role="none"><a href="#video-gallery" class="nav-link" role="menuitem"><i class="fas fa-video"></i> الفيديوهات</a></li>
+                    <li role="none"><a href="#booking" class="nav-link" role="menuitem"><i class="fas fa-calendar-alt"></i> حجز موعد</a></li>
+                    <li role="none"><a href="#pricing" class="nav-link" role="menuitem"><i class="fas fa-tags"></i> الأسعار</a></li>
+                    <li role="none"><a href="#blog" class="nav-link" role="menuitem"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                    <li role="none"><a href="#contact" class="nav-link" role="menuitem"><i class="fas fa-phone-alt"></i> تواصل معنا</a></li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح/إغلاق قائمة التنقل" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav" aria-label="قائمة التنقل للموبايل" hidden>
+            <ul class="mobile-nav-list" role="menubar">
+                <li class="mobile-nav-item" role="none"><a href="#home" class="mobile-nav-link active" role="menuitem"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="mobile-nav-item" role="none"><a href="#services" class="mobile-nav-link" role="menuitem"><i class="fas fa-tools"></i> خدماتنا</a></li>
+                <li class="mobile-nav-item" role="none"><a href="#gallery" class="mobile-nav-link" role="menuitem"><i class="fas fa-images"></i> معرض الصور</a></li>
+                <li class="mobile-nav-item" role="none"><a href="#video-gallery" class="mobile-nav-link" role="menuitem"><i class="fas fa-video"></i> الفيديوهات</a></li>
+                <li class="mobile-nav-item" role="none"><a href="#booking" class="mobile-nav-link" role="menuitem"><i class="fas fa-calendar-alt"></i> حجز موعد</a></li>
+                <li class="mobile-nav-item" role="none"><a href="#pricing" class="mobile-nav-link" role="menuitem"><i class="fas fa-tags"></i> الأسعار</a></li>
+                <li class="mobile-nav-item" role="none"><a href="#blog" class="mobile-nav-link" role="menuitem"><i class="fas fa-newspaper"></i> المدونة</a></li>
+                <li class="mobile-nav-item" role="none"><a href="#contact" class="mobile-nav-link" role="menuitem"><i class="fas fa-phone-alt"></i> تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+        <div class="container">
+            <h1 id="heroTitle">ورشة WOST Auto لإصلاح السيارات المتخصصة في ايت ملول اكادير</h1>
+            <p>نقدم خدمات إصلاح وصيانة شاملة لجميع أنواع السيارات بأعلى معايير الجودة، باستخدام أحدث التقنيات وقطع الغيار الأصلية. نظام حجز مواعيد ذكي لتجربة سلسة وسريعة.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+                <a href="#booking" class="btn"><i class="fas fa-calendar-check"></i> احجز موعدًا الآن</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fas fa-phone-alt"></i> تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" aria-labelledby="servicesTitle">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="servicesTitle">خدماتنا المتخصصة</h2>
+                <p>نقدم مجموعة متكاملة من خدمات إصلاح وصيانة السيارات بأعلى معايير الجودة والأمان</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>إصلاح المحركات المتخصص</h3>
+                    <p>إصلاح شامل للمحركات بجميع أنواعها مع استخدام قطع غيار أصلية وضمان الجودة لمدة 12 شهراً.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> تشخيص دقيق للأعطال</li>
+                        <li><i class="fas fa-check"></i> استخدام قطع غيار أصلية</li>
+                        <li><i class="fas fa-check"></i> ضمان 12 شهر على الإصلاح</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-circle-notch"></i></div>
+                    <h3>صناعة وإصلاح الأنابيب الهيدروليكية</h3>
+                    <p>تصنيع وتصليح جميع أنواع الأنابيب الهيدروليكية بدقة عالية للمعدات الصناعية والآلات الثقيلة.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> تشخيص أعطال الأنظمة الهيدروليكية</li>
+                        <li><i class="fas fa-check"></i> تصنيع أنابيب هيدروليكية حسب المواصفات</li>
+                        <li><i class="fas fa-check"></i> إصلاح تسريبات وتمزقات الأنابيب</li>
+                        <li><i class="fas fa-check"></i> استبدال الوصلات والتركيبات التالفة</li>
+                        <li><i class="fas fa-check"></i> اختبار ضغط وجودة الأنابيب بعد الإصلاح</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>إصلاح أنظمة الكهرباء</h3>
+                    <p>فحص وإصلاح أنظمة الكهرباء والإلكترونيات في السيارة باستخدام أجهزة التشخيص المتطورة.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> تشخيص الأعطال الإلكترونية</li>
+                        <li><i class="fas fa-check"></i> إصلاح أنظمة التحكم</li>
+                        <li><i class="fas fa-check"></i> صيانة البطاريات والشحن</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-search"></i></div>
+                    <h3>فحص السيارات الشامل</h3>
+                    <p>فحص شامل للسيارة وتشخيص الأعطال بدقة عالية باستخدام أحدث الأجهزة والتقنيات.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> فحص شامل لأكثر من 50 نقطة</li>
+                        <li><i class="fas fa-check"></i> تقرير مفصل عن حالة السيارة</li>
+                        <li><i class="fas fa-check"></i> تقديم نصائح للصيانة الوقائية</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h3>الصيانة الدورية المنتظمة</h3>
+                    <p>خدمات الصيانة الدورية المنتظمة لضمان أداء مثالي لسيارتك وأقصى عمر افتراضي.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> تغيير الزيوت والفلتر</li>
+                        <li><i class="fas fa-check"></i> فحص وضبط الفرامل</li>
+                        <li><i class="fas fa-check"></i> فحص نظام التبريد</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+                    <h3>تغيير الزيوت والفلتر</h3>
+                    <p>تغيير الزيوت والفلتر بمنتجات أصلية عالية الجودة لضمان عمر أطول للمحرك.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> زيوت أصلية من كبرى الشركات</li>
+                        <li><i class="fas fa-check"></i> فلاتر عالية الجودة</li>
+                        <li><i class="fas fa-check"></i> خدمة سريعة خلال 30 دقيقة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section" aria-labelledby="galleryTitle">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="galleryTitle">معرض صور ورشتنا</h2>
+                <p>جولة مصورة داخل ورشة WOST Auto تعرف على بيئة عملنا وأحدث معداتنا</p>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-toggle">
+                    <button class="gallery-view-btn active" data-view="slider"><i class="fas fa-sliders-h"></i> عرض السلايدر</button>
+                    <button class="gallery-view-btn" data-view="grid"><i class="fas fa-th"></i> عرض الشبكة</button>
+                </div>
+                <div class="gallery-slider" id="gallerySlider"></div>
+                <div class="gallery-controls">
+                    <button class="gallery-prev"><i class="fas fa-chevron-right"></i></button>
+                    <div class="gallery-counter"><span id="currentSlide">1</span> / <span id="totalSlides">0</span></div>
+                    <button class="gallery-next"><i class="fas fa-chevron-left"></i></button>
+                </div>
+                <div class="gallery-thumbnails" id="galleryThumbnails"></div>
+                <div class="gallery-grid-view" id="galleryGridView"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Video Gallery Section -->
+    <section id="video-gallery" aria-labelledby="videoTitle">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="videoTitle">معرض الفيديوهات</h2>
+                <p>شاهد أحدث الفيديوهات التعليمية والعروض التوضيحية من ورشتنا</p>
+            </div>
+            <div class="video-grid" id="videoGrid"></div>
+        </div>
+    </section>
+    
+    <!-- Booking System -->
+    <section id="booking" class="booking-system" aria-labelledby="bookingTitle">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="bookingTitle">نظام الحجز الذكي</h2>
+                <p>اختر الخدمة، حدد الوقت المناسب، واحصل على تأكيد فوري خلال 3 خطوات بسيطة</p>
+            </div>
+            <div class="booking-container">
+                <div class="booking-left">
+                    <div class="step-indicator">
+                        <div class="step active" data-step="1"><span>1</span><div class="step-label">اختر الخدمة</div></div>
+                        <div class="step" data-step="2"><span>2</span><div class="step-label">حدد الموعد</div></div>
+                        <div class="step" data-step="3"><span>3</span><div class="step-label">تأكيد الحجز</div></div>
+                    </div>
+                    <div class="booking-step active" id="step1">
+                        <h3 style="margin-bottom:30px;">اختر الخدمة المطلوبة</h3>
+                        <div class="service-category">
+                            <h4>خدمات الإصلاح الأساسية</h4>
+                            <div class="service-item" data-service="engine-repair"><div class="service-info"><h5>إصلاح المحركات المتخصص</h5><p>إصلاح شامل للمحركات باستخدام قطع غيار أصلية</p><div class="service-duration">⏱️ 3-5 ساعات</div></div><div class="service-price">450 درهم</div></div>
+                            <div class="service-item" data-service="body-repair"><div class="service-info"><h5>إصلاح الهيكل الخارجي</h5><p>تصليح الصدمات وتنسيق هيكل السيارة</p><div class="service-duration">⏱️ 4-8 ساعات</div></div><div class="service-price">300 درهم</div></div>
+                            <div class="service-item" data-service="electric-repair"><div class="service-info"><h5>إصلاح أنظمة الكهرباء</h5><p>فحص وإصلاح الأنظمة الكهربائية</p><div class="service-duration">⏱️ 2-4 ساعات</div></div><div class="service-price">180 درهم</div></div>
+                        </div>
+                        <div class="service-category">
+                            <h4>خدمات الصيانة</h4>
+                            <div class="service-item" data-service="full-maintenance"><div class="service-info"><h5>الصيانة الشاملة</h5><p>صيانة كاملة وتغيير الفلتر والزيوت</p><div class="service-duration">⏱️ 1-2 ساعات</div></div><div class="service-price">350 درهم</div></div>
+                            <div class="service-item" data-service="oil-change"><div class="service-info"><h5>تغيير الزيوت والفلتر</h5><p>تغيير الزيت والفلتر بمنتجات أصلية</p><div class="service-duration">⏱️ 30-45 دقيقة</div></div><div class="service-price">250 درهم</div></div>
+                            <div class="service-item" data-service="brake-service"><div class="service-info"><h5>صيانة نظام الفرامل</h5><p>فحص وتغيير تيل الفرامل والسوائل</p><div class="service-duration">⏱️ 1-2 ساعات</div></div><div class="service-price">250 درهم</div></div>
+                        </div>
+                        <div class="service-category">
+                            <h4>خدمات الفحص</h4>
+                            <div class="service-item" data-service="full-inspection"><div class="service-info"><h5>فحص السيارات الشامل</h5><p>فحص كامل للسيارة وتقرير مفصل</p><div class="service-duration">⏱️ 45-60 دقيقة</div></div><div class="service-price">150 درهم</div></div>
+                            <div class="service-item" data-service="diagnostic"><div class="service-info"><h5>التشخيص الإلكتروني</h5><p>تشخيص الأعطال باستخدام الأجهزة الحديثة</p><div class="service-duration">⏱️ 30 دقيقة</div></div><div class="service-price">100 درهم</div></div>
+                        </div>
+                        <div class="booking-buttons">
+                            <button class="btn" onclick="goToStep(2)" disabled id="nextStep1">التالي <i class="fas fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+                    <div class="booking-step" id="step2">
+                        <h3 style="margin-bottom:30px;">اختر التاريخ والوقت المناسب</h3>
+                        <div class="calendar-wrapper">
+                            <div class="calendar-header">
+                                <button id="prevMonth"><i class="fas fa-chevron-right"></i></button>
+                                <h4 id="currentMonth">شهر 2023</h4>
+                                <button id="nextMonth"><i class="fas fa-chevron-left"></i></button>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid"></div>
+                        </div>
+                        <div class="time-slots-container">
+                            <h4>الأوقات المتاحة لـ <span id="selectedDateText">اليوم</span></h4>
+                            <div class="time-slots-grid" id="timeSlotsGrid"></div>
+                        </div>
+                        <div class="booking-buttons">
+                            <button class="btn btn-outline" onclick="goToStep(1)"><i class="fas fa-arrow-right"></i> السابق</button>
+                            <button class="btn" onclick="goToStep(3)" disabled id="nextStep2">التالي <i class="fas fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+                    <div class="booking-step" id="step3">
+                        <h3 style="margin-bottom:30px;">أدخل معلوماتك ومعلومات السيارة</h3>
+                        <div class="vehicle-form">
+                            <div class="form-group"><label for="fullName" class="form-label">الاسم الكامل *</label><input type="text" id="fullName" class="form-control" placeholder="أدخل اسمك الكامل" required><div class="error-message" id="fullNameError">الاسم الكامل مطلوب</div></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="phoneNumber" class="form-label">رقم الهاتف *</label><input type="tel" id="phoneNumber" class="form-control" placeholder="مثال: 0612345678" required><div class="error-message" id="phoneError">رقم هاتف صحيح مطلوب</div></div>
+                                <div class="form-group"><label for="email" class="form-label">البريد الإلكتروني</label><input type="email" id="email" class="form-control" placeholder="example@email.com"><div class="error-message" id="emailError">بريد إلكتروني صحيح مطلوب</div></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="carBrand" class="form-label">ماركة السيارة *</label><select id="carBrand" class="form-control" required><option value="">اختر الماركة</option><option value="تويوتا">تويوتا</option><option value="نيسان">نيسان</option><option value="هيونداي">هيونداي</option><option value="كيا">كيا</option><option value="مرسيدس">مرسيدس</option><option value="بي إم دبليو">بي إم دبليو</option><option value="أخرى">أخرى</option></select><div class="error-message" id="carBrandError">ماركة السيارة مطلوبة</div></div>
+                                <div class="form-group"><label for="carModel" class="form-label">موديل السيارة *</label><input type="text" id="carModel" class="form-control" placeholder="مثال: كورولا 2020" required><div class="error-message" id="carModelError">موديل السيارة مطلوب</div></div>
+                            </div>
+                            <div class="form-group"><label for="carPlate" class="form-label">رقم لوحة السيارة</label><input type="text" id="carPlate" class="form-control" placeholder="مثال: 12345 أ ب"></div>
+                            <div class="form-group"><label for="notes" class="form-label">ملاحظات إضافية</label><textarea id="notes" class="form-control" rows="4" placeholder="أي تفاصيل إضافية عن المشكلة أو متطلبات خاصة"></textarea></div>
+                        </div>
+                        <div class="confirmation-details" id="confirmationDetails"></div>
+                        <div class="booking-buttons">
+                            <button class="btn btn-outline" onclick="goToStep(2)"><i class="fas fa-arrow-right"></i> السابق</button>
+                            <button class="btn btn-success" onclick="confirmBooking()" id="confirmButton"><i class="fas fa-check-circle"></i> تأكيد الحجز</button>
+                        </div>
+                        <div class="loading-spinner" id="loadingSpinner"></div>
+                    </div>
+                </div>
+                <div class="booking-right">
+                    <div class="booking-summary">
+                        <div class="summary-header"><h3>ملخص الحجز</h3><p>راجع معلومات حجزك قبل التأكيد</p></div>
+                        <div id="summaryContent">
+                            <div class="summary-item"><span>الخدمة المختارة:</span><span id="summaryService">لم يتم الاختيار</span></div>
+                            <div class="summary-item"><span>التاريخ:</span><span id="summaryDate">--/--/----</span></div>
+                            <div class="summary-item"><span>الوقت:</span><span id="summaryTime">--:--</span></div>
+                            <div class="summary-item"><span>مدة الخدمة:</span><span id="summaryDuration">--</span></div>
+                            <div class="summary-item"><span>اسم العميل:</span><span id="summaryName">-----</span></div>
+                            <div class="summary-item"><span>ماركة السيارة:</span><span id="summaryCar">-----</span></div>
+                            <div class="summary-total"><span>المبلغ الإجمالي:</span><span id="summaryTotal">0 درهم</span></div>
+                        </div>
+                        <div style="margin-top:30px;padding-top:20px;border-top:2px solid rgba(255,255,255,0.2);">
+                            <p style="font-size:14px;opacity:0.9;"><i class="fas fa-info-circle"></i> عند التأكيد، ستتلقى:</p>
+                            <ul style="font-size:14px;opacity:0.9;padding-right:20px;margin-top:10px;">
+                                <li>رسالة تأكيد عبر الواتساب</li>
+                                <li>إيميل بالتفاصيل (إذا أدخلت البريد)</li>
+                                <li>تذكير قبل الموعد بـ 24 ساعة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing" aria-labelledby="pricingTitle">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="pricingTitle">أسعار خدماتنا</h2>
+                <p>أسعارنا تنافسية مع ضمان أعلى جودة للخدمات المقدمة وقطع الغيار الأصلية</p>
+            </div>
+            <div class="pricing-table-container">
+                <table class="pricing-table">
+                    <thead><tr><th>الخدمة</th><th>الوصف</th><th>السعر الأساسي</th><th>السعر بعد الخصم</th></tr></thead>
+                    <tbody>
+                        <tr><td>إصلاح المحركات</td><td>فحص وإصلاح أعطال المحرك الأساسية</td><td><span class="price-old">500 درهم</span></td><td><span class="discount-badge">خصم 10%</span> <span class="price-new">450 درهم</span></td></tr>
+                        <tr><td>اصلاح وتجديد المحرك</td><td>اصلاح المحرك كاملا وتجديده بجميع اجزائه</td><td>ابتداءا من 1000 درهم</td><td>حسب نوع المحرك والسيارة</td></tr>
+                        <tr><td>إصلاح الكهرباء</td><td>فحص وإصلاح الدوائر الكهربائية</td><td><span class="price-old">200 درهم</span></td><td><span class="discount-badge">خصم 10%</span> <span class="price-new">180 درهم</span></td></tr>
+                        <tr><td>فحص السيارات الشامل</td><td>فحص كامل للسيارة وتقرير مفصل</td><td>150 درهم</td><td>150 درهم</td></tr>
+                        <tr><td>صيانة دورية كاملة</td><td>صيانة كاملة وتغيير الفلتر والزيوت</td><td><span class="price-old">400 درهم</span></td><td><span class="discount-badge">خصم 12%</span> <span class="price-new">350 درهم</span></td></tr>
+                        <tr><td>vidange comlpet</td><td>تغيير جميع الزيوت والفلترات</td><td>100 درهم</td><td>100 درهم</td></tr>
+                        <tr><td>diagnostic</td><td>فحص وتقرير شامل باستعمال اجهزة الفحص</td><td><span class="price-old">150 درهم</span></td><td><span class="discount-badge">خصم 33%</span> <span class="price-new">100 درهم</span></td></tr>
+                        <tr><td>فحص نضام تبريد المحرك</td><td>الكشف عن تسربات الماء باستعمال جهاز ضغط خاص</td><td>100 درهم</td><td>100 درهم</td></tr>
+                        <tr><td>خدمات الهيدروليك</td><td>اصلاح وصناعة الانابيب الهيدروليكية حسب الطلب والمواصفات</td><td>ابتداءا من 100 درهم</td><td>حسب الطول والنوع والطلب</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="special-offers">
+                <h3>عروض وخصومات خاصة</h3>
+                <p style="font-size:1.2rem;color:var(--secondary);max-width:800px;margin:0 auto;">🎁 احصل على خصم 10% على أول زيارة لورشتنا | 🎁 خصم 15% للعملاء الدائمين | 🎁 صيانة مجانية للفرامل مع أي إصلاح للمحرك | 🎁 فحص مجاني شامل عند الصيانة الدورية</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Blog Section -->
+    <section id="blog" aria-labelledby="blogTitle">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="blogTitle">مدونة السيارات</h2>
+                <p>مقالات ونصائح مفوعة حول صيانة وإصلاح السيارات</p>
+            </div>
+            <div class="blog-grid" id="blogGrid"></div>
+            <div class="blog-pagination" id="blogPagination"></div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" aria-labelledby="contactTitle">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="contactTitle">تواصل معنا</h2>
+                <p>نحن هنا لمساعدتك، تواصل معنا لأي استفسارات أو للحصول على خدمة مميزة</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>معلومات الاتصال</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <h4>عنوان الورشة</h4>
+                            <p>Av. Brahim Erroudani, Aït Melloul 80000 -agadir</p>
+                            <p>شارع ابراهيم الروداني بالقرب من الضمان الاجتماعي ايت ملول اكادير</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="contact-details">
+                            <h4>ارقام الهاتف</h4>
+                            <p>خدمات اصلاح السيارات 25 13 89 614 212+</p>
+                            <p>للاتصل المباشر 86 42 14 25 5 212+</p>
+                            <p>للاتصل المباشر 77 20 62 00 6 212+</p>
+                            <p>خدمات الهيدروليك 11 63 13 64 6 212+</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>wostauto@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-details">
+                            <h4>ساعات العمل</h4>
+                            <p>من الإثنين إلى السبت: 8:00 صباحًا - 8:00 مساءً</p>
+                            <div class="working-hours">
+                                <p>الأحد: 9:00 صباحًا - 2:00 ظهرًا</p>
+                                <p>خدمة الطوارئ: متاحة 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-size:1.8rem;font-weight:900;margin-bottom:30px;color:var(--secondary);">أرسل لنا رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group"><input type="text" class="form-control" id="contactName" placeholder="الاسم الكامل" required><div class="error-message" id="contactNameError">الاسم الكامل مطلوب</div></div>
+                        <div class="form-group"><input type="email" class="form-control" id="contactEmail" placeholder="البريد الإلكتروني" required><div class="error-message" id="contactEmailError">بريد إلكتروني صحيح مطلوب</div></div>
+                        <div class="form-group"><input type="tel" class="form-control" id="contactPhone" placeholder="رقم الهاتف" required><div class="error-message" id="contactPhoneError">رقم هاتف صحيح مطلوب</div></div>
+                        <div class="form-group"><input type="text" class="form-control" id="contactSubject" placeholder="موضوع الرسالة" required><div class="error-message" id="contactSubjectError">موضوع الرسالة مطلوب</div></div>
+                        <div class="form-group"><textarea class="form-control" id="contactMessage" rows="6" placeholder="نص الرسالة" required></textarea><div class="error-message" id="contactMessageError">نص الرسالة مطلوب</div></div>
+                        <button type="submit" class="btn" style="width:100%;padding:18px;"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+            <div id="map" style="height:400px;border-radius:var(--radius);overflow:hidden;margin-top:60px;background:linear-gradient(135deg,#f0f0f0,#e0e0e0);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px;">
+                <i class="fas fa-map-marker-alt" style="font-size:60px;color:var(--primary);margin-bottom:20px;"></i>
+                <h3 style="font-size:1.8rem;font-weight:900;color:var(--secondary);margin-bottom:15px;">موقع WOST Auto</h3>
+                <p style="color:var(--gray);max-width:600px;margin-bottom:30px;line-height:1.8;">شارع ابراهيم الروداني بالقرب من الضمان الاجتماعي ايت ملول اكادير، المغرب</p>
+                <a href="https://maps.app.goo.gl/ivhvHNCj4R4CnrRr7" target="_blank" class="btn" style="padding:15px 35px;"><i class="fas fa-map"></i> افتح في خرائط جوجل</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo"><img src="https://i.ibb.co/kVVDtz7D/300-100.png" alt="شعار WOST Auto"></div>
+                    <p>sté WORK SUPPORT TEAMs</p>
+                    <p>ورشة wost auto لإصلاح السيارات وقطع الغيار عندما يتوقف مسيرك، تبدأ مسؤوليتنا. في ورشة wostauto نعيد لعربتك حياتها بقوة واحترافية</p>
+                    <p>لماذا نحن؟</p>
+                    <p>لأننا لا نصلح السيارة فقط، بل نعيد لك الطمأنينة على الطريق</p>
+                    <p>زورونا واتركوا همّ الإصلاح علينا</p>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/WOSTAUTO"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mecano_med?igsh=MTI0cXRhMzJqeDNlNQ=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/212614891325" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                        <li><a href="#gallery"><i class="fas fa-chevron-left"></i> معرض الصور</a></li>
+                        <li><a href="#video-gallery"><i class="fas fa-chevron-left"></i> الفيديوهات</a></li>
+                        <li><a href="#booking"><i class="fas fa-chevron-left"></i> حجز موعد</a></li>
+                        <li><a href="#pricing"><i class="fas fa-chevron-left"></i> الأسعار</a></li>
+                        <li><a href="#blog"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-left"></i> تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> شارع ابراهيم الروداني بالقرب من الضمان الاجتماعي ايت ملول اكادير، المغرب</p>
+                    <p><i class="fas fa-phone-alt"></i> 25 13 89 614 212+ / 86 42 14 25 5 212+</p>
+                    <p><i class="fas fa-envelope"></i> wostauto@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> من الإثنين إلى السبت: 8:00 ص - 8:00 م</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2025 WOST Auto - ورشة إصلاح السيارات المتخصصة | تصميم وتطوير بواسطة فريق WOST Auto</p>
+                <p style="margin-top:10px;font-size:0.9rem;"><a href="/sitemap.xml" style="color:#95a5a6;text-decoration:underline;">خريطة الموقع (XML Sitemap)</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Blog Modal -->
+    <div class="blog-modal" id="blogModal">
+        <div class="blog-modal-content">
+            <button class="blog-modal-close"><i class="fas fa-times"></i></button>
+            <div id="blogModalContent"></div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+            <h3>تم تأكيد حجزك بنجاح! 🎉</h3>
+            <p>تم تأكيد موعدك في ورشة WOST Auto. سيتم إرسال تفاصيل الحجز إلى رقم هاتفك.</p>
+            <div class="booking-id" id="bookingId">WOST-2024-001</div>
+            <p>رقم مرجعي للحجز: <strong id="referenceNumber">WOST-2024-001</strong></p>
+            <div style="margin:30px 0;"><p><i class="fas fa-clock"></i> يرجى الحضور قبل 15 دقيقة من الموعد</p><p><i class="fas fa-map-marker-alt"></i> العنوان: شارع ابراهيم الروداني بالقرب من الضمان الاجتماعي ايت ملول اكادير، المغرب</p></div>
+            <button class="btn" onclick="closeSuccessModal()" style="margin-top:20px;"><i class="fas fa-home"></i> العودة للصفحة الرئيسية</button>
+        </div>
+    </div>
+    
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/212614891325" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+    
+    <!-- Dashboard Toggle Button -->
+    <button class="dashboard-toggle" id="dashboardToggle"><i class="fas fa-cog"></i> لوحة التحكم</button>
+    
+    <!-- Dashboard Modal -->
+    <div class="dashboard-modal" id="dashboardModal">
+        <div class="dashboard-content">
+            <button class="dashboard-close" id="dashboardClose"><i class="fas fa-times"></i></button>
+            <h2 style="margin-bottom:20px;color:var(--secondary);">لوحة التحكم - إدارة المحتوى</h2>
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab active" data-tab="images"><i class="fas fa-images"></i> الصور</button>
+                <button class="dashboard-tab" data-tab="blog"><i class="fas fa-newspaper"></i> المدونة</button>
+                <button class="dashboard-tab" data-tab="videos"><i class="fas fa-video"></i> الفيديوهات</button>
+            </div>
+            <div class="dashboard-panel active" id="panel-images">
+                <h3>إدارة صور المعرض</h3>
+                <div class="dashboard-form">
+                    <div class="form-group"><label>رابط الصورة (URL)</label><input type="text" id="imageUrlInput" class="form-control" placeholder="https://example.com/image.jpg"></div>
+                    <div class="form-group"><label>وصف الصورة</label><input type="text" id="imageCaptionInput" class="form-control" placeholder="وصف مختصر"></div>
+                    <button class="btn" id="addImageBtn"><i class="fas fa-plus"></i> إضافة صورة</button>
+                </div>
+                <div class="dashboard-items" id="imageItems"></div>
+            </div>
+            <div class="dashboard-panel" id="panel-blog">
+                <h3>إدارة مقالات المدونة</h3>
+                <div class="dashboard-form">
+                    <div class="form-group"><label>عنوان المقال</label><input type="text" id="blogTitleInput" class="form-control" placeholder="عنوان المقال"></div>
+                    <div class="form-group"><label>ملخص المقال</label><textarea id="blogExcerptInput" class="form-control" rows="2" placeholder="ملخص قصير"></textarea></div>
+                    <div class="form-group"><label>رابط الصورة</label><input type="text" id="blogImageInput" class="form-control" placeholder="https://example.com/image.jpg"></div>
+                    <div class="form-group"><label>التصنيف</label><input type="text" id="blogCategoryInput" class="form-control" placeholder="صيانة, إطارات, كهرباء, ..."></div>
+                    <div class="form-group"><label>المحتوى التفصيلي (HTML)</label><textarea id="blogContentInput" class="form-control" rows="6" placeholder="<h4>عنوان فرعي</h4><p>نص المقال...</p>"></textarea></div>
+                    <button class="btn" id="addBlogBtn"><i class="fas fa-plus"></i> إضافة مقال</button>
+                </div>
+                <div class="dashboard-items" id="blogItems"></div>
+            </div>
+            <div class="dashboard-panel" id="panel-videos">
+                <h3>إدارة معرض الفيديوهات</h3>
+                <div class="dashboard-form">
+                    <div class="form-group"><label>رابط الفيديو (YouTube embed URL)</label><input type="text" id="videoUrlInput" class="form-control" placeholder="https://www.youtube.com/embed/XXXXX"></div>
+                    <div class="form-group"><label>عنوان الفيديو</label><input type="text" id="videoTitleInput" class="form-control" placeholder="عنوان الفيديو"></div>
+                    <div class="form-group"><label>وصف الفيديو</label><textarea id="videoDescInput" class="form-control" rows="2" placeholder="وصف مختصر"></textarea></div>
+                    <button class="btn" id="addVideoBtn"><i class="fas fa-plus"></i> إضافة فيديو</button>
+                </div>
+                <div class="dashboard-items" id="videoItems"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================================
+        // كل الكود الأصلي مع إضافة نظام إدارة المحتوى (CMS)
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة الأنظمة الأساسية
+            initNavigation();
+            initProgressBar();
+            initBackToTop();
+            initGallery();
+            initBookingSystem();
+            initContactForm();
+            addStructuredData();
+            initCMS();
+            loadAllData();
+        });
+        
+        // ===== دوال التنقل والتقدم والظهر =====
+        function initNavigation() {
+            const header = document.getElementById('mainHeader');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+            
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 50);
+            });
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+                mobileNav.hidden = isExpanded;
+                mobileNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = isExpanded ? '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>';
+                document.body.style.overflow = isExpanded ? 'auto' : 'hidden';
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileNav.classList.contains('active')) {
+                        mobileNav.classList.remove('active');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        mobileNav.hidden = true;
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+            
+            const sections = document.querySelectorAll('section[id]');
+            function updateActiveNav() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.clientHeight;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav();
+        }
+        
+        function initProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            window.addEventListener('scroll', () => {
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (window.scrollY / windowHeight) * 100;
+                progressBar.style.width = `${scrolled}%`;
+                progressBar.setAttribute('aria-valuenow', Math.round(scrolled));
+            });
+        }
+        
+        function initBackToTop() {
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('show', window.scrollY > 300);
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+        
+        // ===== معرض الصور (ديناميكي) =====
+        function initGallery() {
+            // سيتم ملؤه بواسطة refreshGallery()
+        }
+        
+        // ===== نظام الحجز =====
+        function initBookingSystem() {
+            const bookingData = { selectedService: null, selectedDate: null, selectedTime: null, customerInfo: {}, bookingId: null };
+            const services = {
+                'engine-repair': { name: 'إصلاح المحركات المتخصص', price: 450, duration: '3-5 ساعات' },
+                'body-repair': { name: 'إصلاح الهيكل الخارجي', price: 300, duration: '4-8 ساعات' },
+                'electric-repair': { name: 'إصلاح أنظمة الكهرباء', price: 180, duration: '2-4 ساعات' },
+                'full-maintenance': { name: 'الصيانة الشاملة', price: 350, duration: '1-2 ساعات' },
+                'oil-change': { name: 'تغيير الزيوت والفلتر', price: 250, duration: '30-45 دقيقة' },
+                'brake-service': { name: 'صيانة نظام الفرامل', price: 250, duration: '1-2 ساعات' },
+                'full-inspection': { name: 'فحص السيارات الشامل', price: 150, duration: '45-60 دقيقة' },
+                'diagnostic': { name: 'التشخيص الإلكتروني', price: 100, duration: '30 دقيقة' }
+            };
+            
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.service-item').forEach(el => el.classList.remove('selected'));
+                    this.classList.add('selected');
+                    bookingData.selectedService = this.dataset.service;
+                    updateSummary();
+                    document.getElementById('nextStep1').disabled = false;
+                });
+            });
+            
+            const calendarGrid = document.getElementById('calendarGrid');
+            const currentMonthEl = document.getElementById('currentMonth');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            const dayHeaders = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            
+            function generateCalendar() {
+                calendarGrid.innerHTML = '';
+                dayHeaders.forEach(day => {
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'calendar-day-header';
+                    dayEl.textContent = day;
+                    calendarGrid.appendChild(dayEl);
+                });
+                const firstDay = new Date(currentYear, currentMonth, 1);
+                const lastDay = new Date(currentYear, currentMonth + 1, 0);
+                const daysInMonth = lastDay.getDate();
+                const startingDay = firstDay.getDay();
+                for (let i = 0; i < startingDay; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.className = 'calendar-day empty';
+                    calendarGrid.appendChild(emptyDay);
+                }
+                const today = new Date();
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const date = new Date(currentYear, currentMonth, day);
+                    const dateStr = formatDate(date);
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'calendar-day';
+                    dayEl.textContent = day;
+                    dayEl.dataset.date = dateStr;
+                    if (date.toDateString() === today.toDateString()) dayEl.classList.add('today');
+                    if (isDateAvailable(date)) {
+                        dayEl.classList.add('available');
+                        dayEl.addEventListener('click', function() {
+                            document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+                            this.classList.add('selected');
+                            bookingData.selectedDate = this.dataset.date;
+                            updateTimeSlots();
+                            updateSummary();
+                            document.getElementById('nextStep2').disabled = false;
+                        });
+                    } else {
+                        dayEl.classList.add('disabled');
+                    }
+                    calendarGrid.appendChild(dayEl);
+                }
+                currentMonthEl.textContent = `${months[currentMonth]} ${currentYear}`;
+            }
+            
+            prevMonthBtn.addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                generateCalendar();
+            });
+            nextMonthBtn.addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+                generateCalendar();
+            });
+            
+            const timeSlotsGrid = document.getElementById('timeSlotsGrid');
+            const selectedDateText = document.getElementById('selectedDateText');
+            const availableTimes = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+            
+            function updateTimeSlots() {
+                if (!bookingData.selectedDate) return;
+                const date = new Date(bookingData.selectedDate);
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                selectedDateText.textContent = date.toLocaleDateString('ar-MA', options);
+                timeSlotsGrid.innerHTML = '';
+                availableTimes.forEach(time => {
+                    const timeSlot = document.createElement('div');
+                    timeSlot.className = 'time-slot';
+                    timeSlot.textContent = time;
+                    timeSlot.dataset.time = time;
+                    timeSlot.addEventListener('click', function() {
+                        document.querySelectorAll('.time-slot').forEach(ts => ts.classList.remove('selected'));
+                        this.classList.add('selected');
+                        bookingData.selectedTime = time;
+                        updateSummary();
+                        document.getElementById('nextStep2').disabled = false;
+                    });
+                    timeSlotsGrid.appendChild(timeSlot);
+                });
+            }
+            
+            function updateSummary() {
+                if (bookingData.selectedService && services[bookingData.selectedService]) {
+                    const service = services[bookingData.selectedService];
+                    document.getElementById('summaryService').textContent = service.name;
+                    document.getElementById('summaryDuration').textContent = service.duration;
+                    document.getElementById('summaryTotal').textContent = service.price + ' درهم';
+                }
+                if (bookingData.selectedDate) {
+                    const date = new Date(bookingData.selectedDate);
+                    document.getElementById('summaryDate').textContent = date.toLocaleDateString('ar-MA');
+                }
+                if (bookingData.selectedTime) {
+                    document.getElementById('summaryTime').textContent = bookingData.selectedTime;
+                }
+                updateConfirmationDetails();
+            }
+            
+            function updateConfirmationDetails() {
+                const detailsDiv = document.getElementById('confirmationDetails');
+                if (!bookingData.selectedService || !services[bookingData.selectedService]) return;
+                const service = services[bookingData.selectedService];
+                let html = `<h4 style="margin-bottom:20px;color:var(--primary);">تفاصيل الحجز:</h4>
+                    <div class="detail-row"><span class="detail-label">الخدمة:</span><span class="detail-value">${service.name}</span></div>
+                    <div class="detail-row"><span class="detail-label">التاريخ:</span><span class="detail-value">${bookingData.selectedDate ? new Date(bookingData.selectedDate).toLocaleDateString('ar-MA') : '--'}</span></div>
+                    <div class="detail-row"><span class="detail-label">الوقت:</span><span class="detail-value">${bookingData.selectedTime || '--'}</span></div>
+                    <div class="detail-row"><span class="detail-label">المدة المتوقعة:</span><span class="detail-value">${service.duration}</span></div>
+                    <div class="detail-row"><span class="detail-label">السعر:</span><span class="detail-value" style="font-weight:900;font-size:1.2rem;">${service.price} درهم</span></div>`;
+                detailsDiv.innerHTML = html;
+            }
+            
+            window.goToStep = function(stepNumber) {
+                document.querySelectorAll('.booking-step').forEach(step => step.classList.remove('active'));
+                document.getElementById(`step${stepNumber}`).classList.add('active');
+                document.querySelectorAll('.step').forEach(step => {
+                    step.classList.remove('active');
+                    if (parseInt(step.dataset.step) < stepNumber) step.classList.add('completed');
+                });
+                document.querySelector(`.step[data-step="${stepNumber}"]`).classList.add('active');
+                if (stepNumber === 2) updateTimeSlots();
+                if (stepNumber === 3) updateFullSummary();
+                window.scrollTo({ top: document.getElementById('booking').offsetTop - 100, behavior: 'smooth' });
+            };
+            
+            function updateFullSummary() {
+                if (bookingData.selectedService && services[bookingData.selectedService]) {
+                    const service = services[bookingData.selectedService];
+                    document.getElementById('summaryService').textContent = service.name;
+                    document.getElementById('summaryDate').textContent = bookingData.selectedDate ? new Date(bookingData.selectedDate).toLocaleDateString('ar-MA') : '--';
+                    document.getElementById('summaryTime').textContent = bookingData.selectedTime || '--';
+                    document.getElementById('summaryDuration').textContent = service.duration;
+                    document.getElementById('summaryTotal').textContent = service.price + ' درهم';
+                    const name = document.getElementById('fullName').value;
+                    const carBrand = document.getElementById('carBrand');
+                    if (name) document.getElementById('summaryName').textContent = name;
+                    if (carBrand.value) document.getElementById('summaryCar').textContent = carBrand.options[carBrand.selectedIndex].text;
+                }
+            }
+            
+            window.confirmBooking = function() {
+                const loadingSpinner = document.getElementById('loadingSpinner');
+                const confirmButton = document.getElementById('confirmButton');
+                if (!validateBookingForm()) {
+                    alert('يرجى ملء جميع الحقول المطلوبة بشكل صحيح');
+                    return;
+                }
+                loadingSpinner.style.display = 'block';
+                confirmButton.disabled = true;
+                bookingData.customerInfo = {
+                    name: document.getElementById('fullName').value,
+                    phone: document.getElementById('phoneNumber').value,
+                    email: document.getElementById('email').value,
+                    carBrand: document.getElementById('carBrand').value,
+                    carModel: document.getElementById('carModel').value,
+                    carPlate: document.getElementById('carPlate').value,
+                    notes: document.getElementById('notes').value
+                };
+                bookingData.bookingId = 'WOST-' + new Date().getTime().toString().slice(-6);
+                sendWhatsAppBooking();
+                setTimeout(() => {
+                    document.getElementById('bookingId').textContent = bookingData.bookingId;
+                    document.getElementById('referenceNumber').textContent = bookingData.bookingId;
+                    document.getElementById('successModal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    loadingSpinner.style.display = 'none';
+                    resetBookingForm();
+                }, 1000);
+            };
+            
+            function sendWhatsAppBooking() {
+                const service = services[bookingData.selectedService];
+                const date = new Date(bookingData.selectedDate);
+                const formattedDate = date.toLocaleDateString('ar-MA');
+                const message = `🎉 *طلب حجز جديد - WOST Auto*\n\n*رقم الحجز:* ${bookingData.bookingId}\n*الخدمة:* ${service.name}\n*التاريخ:* ${formattedDate}\n*الوقت:* ${bookingData.selectedTime}\n*السعر:* ${service.price} درهم\n\n*معلومات العميل:*\nالاسم: ${bookingData.customerInfo.name}\nالهاتف: ${bookingData.customerInfo.phone}\nالبريد: ${bookingData.customerInfo.email || 'لم يحدد'}\nالسيارة: ${bookingData.customerInfo.carBrand} - ${bookingData.customerInfo.carModel}\nاللوحة: ${bookingData.customerInfo.carPlate || 'لم يحدد'}\n\n*ملاحظات:*\n${bookingData.customerInfo.notes || 'لا يوجد'}\n\n📍 العنوان: شارع ابراهيم الروداني بالقرب من الضمان الاجتماعي ايت ملول اكادير`;
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/212614891325?text=${encodedMessage}`, '_blank');
+            }
+            
+            function validateBookingForm() {
+                let isValid = true;
+                const fullName = document.getElementById('fullName').value.trim();
+                if (fullName.length < 3) { showError('fullNameError', 'الاسم يجب أن يكون على الأقل 3 أحرف'); isValid = false; } else { hideError('fullNameError'); }
+                const phone = document.getElementById('phoneNumber').value.trim();
+                const phoneRegex = /^(?:\+212|0)[5-7]\d{8}$/;
+                if (!phoneRegex.test(phone)) { showError('phoneError', 'رقم هاتف مغربي صحيح مطلوب (مثال: 0614891325)'); isValid = false; } else { hideError('phoneError'); }
+                const email = document.getElementById('email').value.trim();
+                if (email && !validateEmail(email)) { showError('emailError', 'بريد إلكتروني صحيح مطلوب'); isValid = false; } else { hideError('emailError'); }
+                const carBrand = document.getElementById('carBrand').value;
+                if (!carBrand) { showError('carBrandError', 'ماركة السيارة مطلوبة'); isValid = false; } else { hideError('carBrandError'); }
+                const carModel = document.getElementById('carModel').value.trim();
+                if (carModel.length < 2) { showError('carModelError', 'موديل السيارة يجب أن يكون على الأقل حرفين'); isValid = false; } else { hideError('carModelError'); }
+                return isValid;
+            }
+            
+            function showError(errorId, message) {
+                const errorElement = document.getElementById(errorId);
+                if (errorElement) {
+                    errorElement.textContent = message;
+                    errorElement.classList.add('show');
+                    errorElement.previousElementSibling.classList.add('error');
+                }
+            }
+            function hideError(errorId) {
+                const errorElement = document.getElementById(errorId);
+                if (errorElement) {
+                    errorElement.classList.remove('show');
+                    errorElement.previousElementSibling.classList.remove('error');
+                }
+            }
+            function validateEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+            function resetBookingForm() {
+                bookingData.selectedService = null;
+                bookingData.selectedDate = null;
+                bookingData.selectedTime = null;
+                bookingData.customerInfo = {};
+                document.querySelectorAll('.service-item').forEach(el => el.classList.remove('selected'));
+                document.querySelectorAll('.calendar-day').forEach(el => el.classList.remove('selected'));
+                document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+                document.getElementById('fullName').value = '';
+                document.getElementById('phoneNumber').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('carBrand').selectedIndex = 0;
+                document.getElementById('carModel').value = '';
+                document.getElementById('carPlate').value = '';
+                document.getElementById('notes').value = '';
+                document.getElementById('nextStep1').disabled = true;
+                document.getElementById('nextStep2').disabled = true;
+                document.getElementById('confirmButton').disabled = true;
+                updateSummary();
+            }
+            
+            function formatDate(date) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+            function isDateAvailable(date) {
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                if (date < today) return false;
+                const day = date.getDay();
+                if (day === 5) return false; // الجمعة
+                return true;
+            }
+            
+            window.closeSuccessModal = function() {
+                document.getElementById('successModal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+                goToStep(1);
+            };
+            document.getElementById('successModal').addEventListener('click', function(e) {
+                if (e.target === this) closeSuccessModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const successModal = document.getElementById('successModal');
+                    if (successModal.classList.contains('active')) closeSuccessModal();
+                }
+            });
+            
+            document.getElementById('fullName').addEventListener('input', function() {
+                document.getElementById('summaryName').textContent = this.value || '-----';
+            });
+            document.getElementById('carBrand').addEventListener('change', function() {
+                const selectedText = this.options[this.selectedIndex].text;
+                document.getElementById('summaryCar').textContent = selectedText;
+            });
+            
+            generateCalendar();
+        }
+        
+        // ===== نموذج الاتصال =====
+        function initContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateContactForm()) {
+                    alert('شكراً لك! تم إرسال رسالتك بنجاح. سنقوم بالرد عليك في أقرب وقت ممكن.');
+                    contactForm.reset();
+                    document.querySelectorAll('#contactForm .error-message').forEach(err => err.classList.remove('show'));
+                    document.querySelectorAll('#contactForm .form-control').forEach(inp => inp.classList.remove('error'));
+                }
+            });
+            const inputs = contactForm.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() { validateContactField(this); });
+                input.addEventListener('blur', function() { validateContactField(this); });
+            });
+            function validateContactForm() {
+                let valid = true;
+                ['contactName','contactEmail','contactPhone','contactSubject','contactMessage'].forEach(id => {
+                    if (!validateContactField(document.getElementById(id))) valid = false;
+                });
+                return valid;
+            }
+            function validateContactField(field) {
+                const errorId = field.id + 'Error';
+                const errorEl = document.getElementById(errorId);
+                if (!errorEl) return true;
+                let valid = true, msg = '';
+                switch(field.id) {
+                    case 'contactName': valid = field.value.trim().length >= 3; msg = 'الاسم الكامل يجب أن يكون على الأقل 3 أحرف'; break;
+                    case 'contactEmail': valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim()); msg = 'بريد إلكتروني صحيح مطلوب'; break;
+                    case 'contactPhone': valid = /^(?:\+212|0)[5-7]\d{8}$/.test(field.value.trim()); msg = 'رقم هاتف مغربي صحيح مطلوب'; break;
+                    case 'contactSubject': valid = field.value.trim().length >= 5; msg = 'موضوع الرسالة يجب أن يكون على الأقل 5 أحرف'; break;
+                    case 'contactMessage': valid = field.value.trim().length >= 10; msg = 'نص الرسالة يجب أن يكون على الأقل 10 أحرف'; break;
+                }
+                if (valid) { field.classList.remove('error'); errorEl.classList.remove('show'); }
+                else { field.classList.add('error'); errorEl.textContent = msg; errorEl.classList.add('show'); }
+                return valid;
+            }
+        }
+        
+        // ===== بيانات SEO المهيكلة =====
+        function addStructuredData() {
+            const data = {
+                "@context": "https://schema.org",
+                "@type": "AutoRepair",
+                "name": "WOST Auto",
+                "description": "ورشة متخصصة في إصلاح وصيانة جميع أنواع السيارات في ايت ملول اكادير",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "شارع ابراهيم الروداني بالقرب من الضمان الاجتماعي",
+                    "addressLocality": "ايت ملول",
+                    "addressRegion": "اكادير",
+                    "postalCode": "80000",
+                    "addressCountry": "MA"
+                },
+                "geo": { "@type": "GeoCoordinates", "latitude": "30.334428", "longitude": "-9.498195" },
+                "url": "https://wostauto.com",
+                "telephone": "+212614891325",
+                "openingHours": ["Mo-Sa 08:00-20:00", "Su 09:00-14:00"],
+                "priceRange": "$$",
+                "image": "https://i.ibb.co/NddTxrDB/600-200.png",
+                "sameAs": ["https://www.facebook.com/WOSTAUTO", "https://www.instagram.com/mecano_med"]
+            };
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(data);
+            document.head.appendChild(script);
+        }
+        
+        // ============================================================
+        // نظام إدارة المحتوى (CMS) - التخزين المحلي
+        // ============================================================
+        function getImages() {
+            return JSON.parse(localStorage.getItem('wost_images')) || [
+                { url: 'https://i.ibb.co/wFVtsprp/Untitled-1.gif', caption: 'فريق فنيينا المحترفين أثناء العمل' },
+                { url: 'https://i.ibb.co/RTDPHR0Q/Untitled-2.gif', caption: 'فريق فنيينا المحترفين أثناء العمل' },
+                { url: 'https://i.ibb.co/7Tr4hvL/Artboard-1-100.jpg', caption: 'فريق فنيينا المحترفين أثناء العمل' },
+                { url: 'https://i.ibb.co/sJwXd8y9/IMG-20250603-104707.gif', caption: 'أجهزة التشخيص الإلكتروني الحديثة' },
+                { url: 'https://images.unsplash.com/photo-1565689221354-d87f85d4aee2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', caption: 'منطقة اصلاح الانابيب الهيدروليكية' },
+                { url: 'https://i.ibb.co/0yt3h12d/IMG-20250816-122457.jpg', caption: 'مركز إصلاح المحركات المتخصص' },
+                { url: 'https://i.ibb.co/jZzWj7Jc/2.jpg', caption: 'فريق فنيينا المحترفين أثناء العمل' },
+                { url: 'https://i.ibb.co/cKZZnqDx/Untitled-3.gif', caption: 'أحدث المعدات التكنولوجية' }
+            ];
+        }
+        function saveImages(images) { localStorage.setItem('wost_images', JSON.stringify(images)); }
+        
+        function getBlogs() {
+            return JSON.parse(localStorage.getItem('wost_blogs')) || [];
+        }
+        function saveBlogs(blogs) { localStorage.setItem('wost_blogs', JSON.stringify(blogs)); }
+        
+        function getVideos() {
+            return JSON.parse(localStorage.getItem('wost_videos')) || [];
+        }
+        function saveVideos(videos) { localStorage.setItem('wost_videos', JSON.stringify(videos)); }
+        
+        // ===== عرض العناصر في لوحة التحكم =====
+        function renderImages() {
+            const container = document.getElementById('imageItems');
+            const images = getImages();
+            container.innerHTML = images.map((img, index) => `
+                <div class="dashboard-item">
+                    <div class="dashboard-item-info"><h4>${img.caption}</h4><p style="font-size:0.8rem;color:var(--gray);word-break:break-all;">${img.url}</p></div>
+                    <div class="dashboard-item-actions"><button onclick="deleteImage(${index})"><i class="fas fa-trash"></i> حذف</button></div>
+                </div>
+            `).join('');
+        }
+        function renderBlogPostsCMS() {
+            const container = document.getElementById('blogItems');
+            const blogs = getBlogs();
+            container.innerHTML = blogs.map((blog, index) => `
+                <div class="dashboard-item">
+                    <div class="dashboard-item-info"><h4>${blog.title}</h4><p>${blog.excerpt.substring(0,80)}...</p><p style="font-size:0.8rem;color:var(--gray);">${blog.category} | ${blog.date}</p></div>
+                    <div class="dashboard-item-actions"><button onclick="deleteBlog(${index})"><i class="fas fa-trash"></i> حذف</button></div>
+                </div>
+            `).join('');
+        }
+        function renderVideos() {
+            const container = document.getElementById('videoItems');
+            const videos = getVideos();
+            container.innerHTML = videos.map((video, index) => `
+                <div class="dashboard-item">
+                    <div class="dashboard-item-info"><h4>${video.title}</h4><p style="font-size:0.8rem;color:var(--gray);word-break:break-all;">${video.url}</p></div>
+                    <div class="dashboard-item-actions"><button onclick="deleteVideo(${index})"><i class="fas fa-trash"></i> حذف</button></div>
+                </div>
+            `).join('');
+        }
+        
+        // ===== دوال الحذف =====
+        window.deleteImage = function(index) {
+            if (confirm('هل أنت متأكد من حذف هذه الصورة؟')) {
+                const images = getImages();
+                images.splice(index, 1);
+                saveImages(images);
+                renderImages();
+                refreshGallery();
+            }
+        };
+        window.deleteBlog = function(index) {
+            if (confirm('هل أنت متأكد من حذف هذا المقال؟')) {
+                const blogs = getBlogs();
+                blogs.splice(index, 1);
+                saveBlogs(blogs);
+                renderBlogPostsCMS();
+                refreshBlog();
+            }
+        };
+        window.deleteVideo = function(index) {
+            if (confirm('هل أنت متأكد من حذف هذا الفيديو؟')) {
+                const videos = getVideos();
+                videos.splice(index, 1);
+                saveVideos(videos);
+                renderVideos();
+                refreshVideoGallery();
+            }
+        };
+        
+        // ===== تحديث واجهة المستخدم الرئيسية =====
+        function refreshGallery() {
+            const images = getImages();
+            const slider = document.getElementById('gallerySlider');
+            const thumbnails = document.getElementById('galleryThumbnails');
+            const gridView = document.getElementById('galleryGridView');
+            const totalSlides = document.getElementById('totalSlides');
+            
+            slider.innerHTML = '';
+            thumbnails.innerHTML = '';
+            gridView.innerHTML = '';
+            
+            images.forEach((img, idx) => {
+                const slide = document.createElement('div');
+                slide.className = `gallery-slide${idx === 0 ? ' active' : ''}`;
+                slide.innerHTML = `<img src="${img.url}" alt="${img.caption}"><div class="slide-caption">${img.caption}</div>`;
+                slider.appendChild(slide);
+                const thumb = document.createElement('div');
+                thumb.className = 'thumbnail';
+                thumb.dataset.index = idx;
+                thumb.innerHTML = `<img src="${img.url}" alt="${img.caption}">`;
+                thumbnails.appendChild(thumb);
+                const gridItem = document.createElement('div');
+                gridItem.className = 'gallery-grid-item';
+                gridItem.dataset.index = idx;
+                gridItem.innerHTML = `<img src="${img.url}" alt="${img.caption}">`;
+                gridView.appendChild(gridItem);
+            });
+            totalSlides.textContent = images.length;
+            attachGalleryEvents();
+        }
+        
+        function attachGalleryEvents() {
+            const slides = document.querySelectorAll('.gallery-slide');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const gridItems = document.querySelectorAll('.gallery-grid-item');
+            let currentSlide = 0;
+            const total = slides.length;
+            function goToSlide(index) {
+                slides.forEach((s, i) => s.classList.toggle('active', i === index));
+                thumbnails.forEach((t, i) => t.classList.toggle('active', i === index));
+                document.getElementById('currentSlide').textContent = index + 1;
+                currentSlide = index;
+            }
+            thumbnails.forEach((thumb, idx) => thumb.addEventListener('click', () => goToSlide(idx)));
+            gridItems.forEach((item, idx) => item.addEventListener('click', () => {
+                goToSlide(idx);
+                document.querySelector('[data-view="slider"]')?.click();
+            }));
+            document.querySelector('.gallery-next')?.addEventListener('click', () => {
+                goToSlide((currentSlide + 1) % total);
+            });
+            document.querySelector('.gallery-prev')?.addEventListener('click', () => {
+                goToSlide((currentSlide - 1 + total) % total);
+            });
+            let interval = setInterval(() => goToSlide((currentSlide + 1) % total), 5000);
+            const container = document.querySelector('.gallery-container');
+            container?.addEventListener('mouseenter', () => clearInterval(interval));
+            container?.addEventListener('mouseleave', () => {
+                interval = setInterval(() => goToSlide((currentSlide + 1) % total), 5000);
+            });
+        }
+        
+        function refreshBlog() {
+            // إذا لم توجد مقالات، نضيف افتراضية
+            let blogs = getBlogs();
+            if (blogs.length === 0) {
+                const defaultBlogs = [
+                    { id: 1, title: 'كيف تحافظ على محرك سيارتك ليعيش أطول؟', excerpt: 'نصائح عملية للحفاظ على المحرك', image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', date: '15 مايو 2024', author: 'فريق WOST Auto', category: 'صيانة', content: '<h4>مقدمة</h4><p>نصائح قيمة...</p>' },
+                    { id: 2, title: 'دليل شامل لفحص وصيانة إطارات السيارة', excerpt: 'تعرف على كيفية فحص الإطارات', image: 'https://images.unsplash.com/photo-1621135802920-133df287f89c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', date: '5 أبريل 2024', author: 'فريق WOST Auto', category: 'إطارات', content: '<h4>مقدمة</h4><p>فحص الإطارات...</p>' },
+                    { id: 3, title: 'أهم أعطاب كهرباء السيارة وكيفية تجنبها', excerpt: 'دليل شامل لأهم المشاكل الكهربائية', image: 'https://images.unsplash.com/photo-1580274455191-1c62238fa333?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', date: '20 مارس 2024', author: 'فريق WOST Auto', category: 'كهرباء', content: '<h4>مقدمة</h4><p>مشاكل الكهرباء...</p>' }
+                ];
+                saveBlogs(defaultBlogs);
+                blogs = defaultBlogs;
+            }
+            // تحديث واجهة المدونة
+            generateBlogPosts(1, 6, 'all', 'newest', '');
+        }
+        
+        function refreshVideoGallery() {
+            const videos = getVideos();
+            const grid = document.getElementById('videoGrid');
+            if (!grid) return;
+            grid.innerHTML = videos.map(v => `
+                <div class="video-card">
+                    <div class="video-wrapper"><iframe src="${v.url}" allowfullscreen loading="lazy"></iframe></div>
+                    <div class="video-card-content"><h4>${v.title}</h4><p>${v.description || ''}</p></div>
+                </div>
+            `).join('');
+            if (videos.length === 0) {
+                grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--gray);padding:40px;">لا توجد فيديوهات حالياً. أضف فيديوهات من لوحة التحكم.</p>`;
+            }
+        }
+        
+        // ===== توليد المدونة مع الترقيم =====
+        function generateBlogPosts(page, perPage, category, sort, search) {
+            const blogGrid = document.getElementById('blogGrid');
+            const pagination = document.getElementById('blogPagination');
+            let blogs = getBlogs();
+            // فلترة
+            let filtered = blogs;
+            if (category && category !== 'all') {
+                filtered = filtered.filter(b => b.category === category);
+            }
+            if (search && search.trim() !== '') {
+                const term = search.toLowerCase();
+                filtered = filtered.filter(b => b.title.includes(term) || b.excerpt.includes(term) || b.category.includes(term));
+            }
+            // ترتيب
+            if (sort === 'newest') filtered.sort((a,b) => b.id - a.id);
+            else if (sort === 'oldest') filtered.sort((a,b) => a.id - b.id);
+            else if (sort === 'title') filtered.sort((a,b) => a.title.localeCompare(b.title, 'ar'));
+            
+            const total = filtered.length;
+            const totalPages = Math.ceil(total / perPage);
+            const start = (page - 1) * perPage;
+            const end = start + perPage;
+            const currentPosts = filtered.slice(start, end);
+            
+            blogGrid.innerHTML = currentPosts.map(blog => `
+                <article class="blog-card" data-blog-id="${blog.id}">
+                    <img src="${blog.image}" alt="${blog.title}" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${blog.date}</span>
+                            <span><i class="far fa-user"></i> ${blog.author}</span>
+                            <span><i class="fas fa-tag"></i> ${blog.category}</span>
+                        </div>
+                        <h3>${blog.title}</h3>
+                        <p>${blog.excerpt}</p>
+                        <button class="btn read-more-btn" data-blog-id="${blog.id}" style="padding:12px 30px;font-size:15px;"><i class="fas fa-book-reader"></i> قراءة المزيد</button>
+                    </div>
+                </article>
+            `).join('');
+            
+            document.querySelectorAll('.blog-card, .read-more-btn').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    const id = this.dataset.blogId || this.closest('.blog-card')?.dataset.blogId;
+                    if (id) {
+                        const blog = getBlogs().find(b => b.id == id);
+                        if (blog) openBlogModal(blog);
+                    }
+                });
+            });
+            
+            pagination.innerHTML = `
+                <div class="blog-pagination">
+                    <span class="page-info">الصفحة ${page} من ${totalPages || 1}</span>
+                    ${page > 1 ? `<button class="page-link" onclick="generateBlogPosts(${page-1}, ${perPage}, '${category}', '${sort}', '${search}')"><i class="fas fa-chevron-right"></i></button>` : ''}
+                    ${page < totalPages ? `<button class="page-link" onclick="generateBlogPosts(${page+1}, ${perPage}, '${category}', '${sort}', '${search}')"><i class="fas fa-chevron-left"></i></button>` : ''}
+                </div>
+            `;
+        }
+        
+        function openBlogModal(blog) {
+            const modal = document.getElementById('blogModal');
+            const content = document.getElementById('blogModalContent');
+            if (!blog) return;
+            content.innerHTML = `
+                <div class="blog-modal-header">
+                    <h3>${blog.title}</h3>
+                    <div class="blog-modal-meta">
+                        <span><i class="far fa-calendar-alt"></i> ${blog.date}</span>
+                        <span><i class="far fa-user"></i> ${blog.author}</span>
+                        <span><i class="fas fa-tag"></i> ${blog.category}</span>
+                    </div>
+                </div>
+                <img src="${blog.image}" alt="${blog.title}" class="blog-modal-image">
+                <div class="blog-modal-body">
+                    <p><strong>${blog.excerpt}</strong></p>
+                    ${blog.content || `<p>المحتوى غير متوفر حالياً.</p>`}
+                </div>
+                <div class="blog-modal-footer">
+                    <p><strong>شارك هذا المقال:</strong></p>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="share-btn twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            `;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.querySelector('.blog-modal-close').addEventListener('click', () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+        
+        // ===== تهيئة لوحة التحكم =====
+        function initCMS() {
+            const dashboardToggle = document.getElementById('dashboardToggle');
+            const dashboardModal = document.getElementById('dashboardModal');
+            const dashboardClose = document.getElementById('dashboardClose');
+            const tabs = document.querySelectorAll('.dashboard-tab');
+            const panels = {
+                images: document.getElementById('panel-images'),
+                blog: document.getElementById('panel-blog'),
+                videos: document.getElementById('panel-videos')
+            };
+            
+            dashboardToggle.addEventListener('click', () => {
+                dashboardModal.classList.toggle('active');
+                document.body.style.overflow = dashboardModal.classList.contains('active') ? 'hidden' : 'auto';
+            });
+            dashboardClose.addEventListener('click', () => {
+                dashboardModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            dashboardModal.addEventListener('click', (e) => {
+                if (e.target === dashboardModal) {
+                    dashboardModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const target = this.dataset.tab;
+                    Object.keys(panels).forEach(key => {
+                        panels[key].classList.toggle('active', key === target);
+                    });
+                    if (target === 'images') renderImages();
+                    if (target === 'blog') renderBlogPostsCMS();
+                    if (target === 'videos') renderVideos();
+                });
+            });
+            
+            // إضافة صورة
+            document.getElementById('addImageBtn').addEventListener('click', () => {
+                const url = document.getElementById('imageUrlInput').value.trim();
+                const caption = document.getElementById('imageCaptionInput').value.trim();
+                if (!url) { alert('الرجاء إدخال رابط الصورة'); return; }
+                const images = getImages();
+                images.push({ url, caption: caption || 'صورة ورشة' });
+                saveImages(images);
+                renderImages();
+                document.getElementById('imageUrlInput').value = '';
+                document.getElementById('imageCaptionInput').value = '';
+                refreshGallery();
+            });
+            
+            // إضافة مقال
+            document.getElementById('addBlogBtn').addEventListener('click', () => {
+                const title = document.getElementById('blogTitleInput').value.trim();
+                const excerpt = document.getElementById('blogExcerptInput').value.trim();
+                const image = document.getElementById('blogImageInput').value.trim();
+                const category = document.getElementById('blogCategoryInput').value.trim();
+                const content = document.getElementById('blogContentInput').value.trim();
+                if (!title || !excerpt) { alert('الرجاء ملء العنوان والملخص'); return; }
+                const blogs = getBlogs();
+                const newBlog = {
+                    id: Date.now(),
+                    title,
+                    excerpt,
+                    image: image || 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    date: new Date().toLocaleDateString('ar-MA', { year:'numeric', month:'long', day:'numeric' }),
+                    author: 'فريق WOST Auto',
+                    category: category || 'عام',
+                    content: content || `<h4>مقدمة</h4><p>${excerpt}</p>`
+                };
+                blogs.push(newBlog);
+                saveBlogs(blogs);
+                renderBlogPostsCMS();
+                document.getElementById('blogTitleInput').value = '';
+                document.getElementById('blogExcerptInput').value = '';
+                document.getElementById('blogImageInput').value = '';
+                document.getElementById('blogCategoryInput').value = '';
+                document.getElementById('blogContentInput').value = '';
+                refreshBlog();
+            });
+            
+            // إضافة فيديو
+            document.getElementById('addVideoBtn').addEventListener('click', () => {
+                const url = document.getElementById('videoUrlInput').value.trim();
+                const title = document.getElementById('videoTitleInput').value.trim();
+                const desc = document.getElementById('videoDescInput').value.trim();
+                if (!url) { alert('الرجاء إدخال رابط الفيديو'); return; }
+                const videos = getVideos();
+                videos.push({ url, title: title || 'فيديو جديد', description: desc || '' });
+                saveVideos(videos);
+                renderVideos();
+                document.getElementById('videoUrlInput').value = '';
+                document.getElementById('videoTitleInput').value = '';
+                document.getElementById('videoDescInput').value = '';
+                refreshVideoGallery();
+            });
+            
+            renderImages();
+            renderBlogPostsCMS();
+            renderVideos();
+        }
+        
+        // ===== تحميل جميع البيانات عند بدء التشغيل =====
+        function loadAllData() {
+            refreshGallery();
+            refreshVideoGallery();
+            refreshBlog();
+        }
+    </script>
+</body>
+</html>
